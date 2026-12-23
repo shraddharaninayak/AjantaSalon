@@ -1,0 +1,57 @@
+@font-face {
+  font-family: 'Faculty Glyphic';
+  src: url('/images/s/facultyglyphic/v4/RrQIbot2-iBvI2mYSyKIrcgoBuQIHueFNVmULg.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/images/s/jost/v20/92zPtBhPNqw79Ij1E865zBUv7myjJTVBNIg.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/images/assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/images/assets/syRNPWzAMIrcJ3wIlPIP43KjQs.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+:root {
+  --color-ivory: #fbf8f4;
+  --color-white: #ffffff;
+  --color-alabaster: #f8f3ef;
+  --color-sage: #dce5d8;
+  --color-sand: #efe4d8;
+  --color-espresso: #331f1f;
+  --color-taupe: #6e5c57;
+  --color-stone: #e6dad2;
+  --color-blush: #f1e3d6;
+
+  --font-display: 'Faculty Glyphic', 'Inter', sans-serif;
+  --font-form: 'Jost', 'Inter', sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-link: cubic-bezier(0.44, 0, 0.56, 1);
+
+  --header-height: 120px;
+}
+
+@media (max-width: 1199.98px) {
+  :root {
+    --header-height: 112px;
+  }
+}
