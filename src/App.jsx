@@ -3,11 +3,10 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import FloatingActions from './components/FloatingActions'
 
-// Five Dedicated Multi-Page Views
+// Dedicated Multi-Page Views
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
-import GalleryPage from './pages/GalleryPage'
 import ContactPage from './pages/ContactPage'
 
 function AppContent() {
@@ -15,13 +14,16 @@ function AppContent() {
 
   // Route matching with clean normalization
   const renderCurrentPage = () => {
+    if (currentPath === '/services' || currentPath.startsWith('/services/')) {
+      const slug = currentPath.startsWith('/services/')
+        ? currentPath.slice('/services/'.length)
+        : null
+      return <ServicesPage key={currentPath} categorySlug={slug} />
+    }
+
     switch (currentPath) {
       case '/about':
         return <AboutPage key="about" />
-      case '/services':
-        return <ServicesPage key="services" />
-      case '/gallery':
-        return <GalleryPage key="gallery" />
       case '/contact':
         return <ContactPage key="contact" />
       case '/':

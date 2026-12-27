@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar, Phone, Sparkles, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, Calendar, Phone, Sparkles } from 'lucide-react'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import { useScrollReveal } from '../hooks/useScrollReveal'
@@ -9,133 +9,139 @@ import './HomePage.css'
 
 export default function HomePage() {
   const { navigate } = useNavigation()
-  const { name, establishmentYear, productsClaim } = salonData.brand
   const { primaryPhoneDisplay, primaryPhoneTel } = salonData.contact
   const { services } = salonData
 
   useScrollReveal()
 
-  // Select all 6 core services so Nails & Spa are explicitly highlighted on Home too
-  const featuredServices = services.slice(0, 6)
+  // Display only the 3 approved main service categories on the homepage
+  const featuredServices = services.slice(0, 3)
 
   return (
     <div className="home-page-root page-transition">
       {/* 1. Hero Section with Actual Salon Context & Dual CTAs */}
       <Hero />
 
-      {/* 2. Short Introduction to Ajanta's Salon */}
-      <section className="home-intro-section" aria-label="Introduction to Ajanta's Salon">
-        <div className="container home-intro-grid">
-          <div className="home-intro-text reveal">
-            <span className="eyebrow">ESTABLISHED 2007 • NASHIK</span>
-            <h2 className="home-intro-heading">
-              Thoughtful care for your hair, skin, and personal well-being.
+      {/* 2. Editorial About Us Section */}
+      <section className="home-intro-section" aria-label="Our Story — Ajanta's Salon">
+        <div className="container home-story-grid">
+          {/* Left Side: Editorial Storytelling */}
+          <div className="home-story-content reveal">
+            <span className="home-story-label">OUR STORY</span>
+
+            <h2 className="home-story-heading">
+              More than beauty.
+              <br />
+              <em>A tradition of care.</em>
             </h2>
-            <p className="home-intro-lead">
-              For over 17 years, {name} on Sharanpur Road has provided men and women in Nashik with a calm, welcoming environment for everyday grooming, restorative treatments, and special occasion artistry.
+
+            <p className="home-story-preface">
+              Every beautiful transformation begins with care.
             </p>
-            <div className="home-intro-badges">
-              <span className="home-intro-pill">Unisex Hair & Skin Care</span>
-              <span className="home-intro-pill">Authentic Product Quality</span>
-              <span className="home-intro-pill">Bridal & Occasion Artistry</span>
+
+            <div className="home-story-body">
+              <p>
+                Since 2007, Ajanta&apos;s Salon for He &amp; She has been a place where personal style meets thoughtful care. Built on a passion for hair and beauty, our journey has been about helping every individual feel confident, comfortable and beautiful.
+              </p>
+              <p>
+                From everyday grooming to special occasion styling, we believe every client deserves attention that feels personal.
+              </p>
             </div>
+
             <button
               type="button"
-              className="btn btn-secondary"
+              className="home-story-link"
               onClick={() => navigate('/about')}
             >
-              <span>Read Our Full Story</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              <span>Discover Our Story</span>
+              <ArrowRight size={16} className="home-story-link-arrow" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="home-intro-card reveal reveal-delay-1">
-            <span className="eyebrow">HONEST VALUES</span>
-            <h3 className="home-intro-card-title">Serving Nashik Since {establishmentYear}</h3>
-            <p className="home-intro-card-desc">
-              {productsClaim} Whether you need a precision haircut, a rejuvenating facial, or comprehensive bridal styling, our team focuses on what suits your individuality best.
-            </p>
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => navigate('/services')}
-            >
-              <span>Explore Services Menu</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </button>
+          {/* Right Side: Editorial Salon Photography */}
+          <div className="home-story-visual reveal reveal-delay-1">
+            <div className="home-story-image-wrap">
+              <ImageWithFallback
+                src="/images/salon/about-client-hair.jpg"
+                alt="Client with radiant hair colour and precision styling at Ajanta's Salon"
+                aspectRatio="4/5"
+                objectPosition="center bottom"
+                className="home-story-img"
+              />
+            </div>
+            <span className="home-story-year" aria-label="Established in 2007">
+              EST. 2007
+            </span>
           </div>
         </div>
       </section>
 
-      {/* 3. Compact Selection of Featured Services */}
-      <section className="home-featured-services" aria-label="Featured Salon Services">
+      {/* 3. Editorial Services Section (3 Approved Categories Only) */}
+      <section id="home-services" className="home-featured-services" aria-label="Our Services">
         <div className="container">
           <div className="section-header reveal">
-            <span className="eyebrow">OUR SPECIALITIES</span>
-            <h2 className="section-title">Popular Services for He & She</h2>
+            <span className="eyebrow">OUR SERVICES</span>
+            <h2 className="section-title">Beauty &amp; Care, Thoughtfully Done.</h2>
             <p className="section-subtitle">
-              A curated selection of our most requested hair, skin, and occasion care services in Nashik.
+              From everyday styling to special occasion transformations, discover services designed around you.
             </p>
           </div>
 
           <div className="featured-services-grid">
             {featuredServices.map((service, idx) => (
-              <div
+              <article
                 key={service.id}
-                className={`featured-service-card reveal reveal-delay-${idx + 1}`}
+                className={`featured-service-card reveal ${idx > 0 ? `reveal-delay-${idx}` : ''}`}
                 data-service={service.id}
-                onClick={() => navigate('/services', { scrollTo: service.id })}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    navigate('/services', { scrollTo: service.id })
-                  }
-                }}
               >
-                <div className="featured-service-img-wrap">
+                <div
+                  className="featured-service-img-wrap"
+                  onClick={() => navigate(`/services/${service.id}`)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Explore ${service.title}`}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      navigate(`/services/${service.id}`)
+                    }
+                  }}
+                >
                   <ImageWithFallback
                     src={service.image}
                     alt={service.imageAlt}
                     objectPosition={
                       service.objectPosition ||
-                      (service.id === "makeup-bridal"
-                        ? "center top"
-                        : service.id === "hair-treatments-colour"
-                        ? "center 20%"
-                        : "center")
+                      (service.id === 'makeup-bridal-artistry'
+                        ? 'top center'
+                        : service.id === 'hair-treatments-colour'
+                        ? 'center 20%'
+                        : 'center')
                     }
-                    aspectRatio="16/11"
+                    aspectRatio="4/5"
                   />
                 </div>
+
                 <div className="featured-service-body">
-                  <span className="featured-service-tag">{service.tag}</span>
+                  <span className="featured-service-number">{service.number}</span>
                   <h3 className="featured-service-title">{service.title}</h3>
                   <p className="featured-service-desc">{service.summary}</p>
-                  <span className="featured-service-link">
-                    <span>View Details</span>
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </span>
+                  <button
+                    type="button"
+                    className="featured-service-link"
+                    onClick={() => navigate(`/services/${service.id}`)}
+                  >
+                    <span>Explore Services</span>
+                    <ArrowRight size={15} className="featured-service-arrow" aria-hidden="true" />
+                  </button>
                 </div>
-              </div>
+              </article>
             ))}
-          </div>
-
-          <div className="home-services-bottom-cta reveal">
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => navigate('/services')}
-            >
-              <span>View All 6 Service Categories & Academy</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </button>
           </div>
         </div>
       </section>
 
-      {/* 4. One Attractive Featured Beauty / Bridal Image Section */}
+      {/* 4. Meet the People Behind the Care (Our Team) */}
       <SignatureSection />
 
       {/* 5. Clear Appointment Booking CTA Banner */}

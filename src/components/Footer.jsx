@@ -1,4 +1,4 @@
-import { ArrowUp, Phone, MapPin, MessageCircle } from 'lucide-react'
+import { ArrowUp, Phone, MessageCircle } from 'lucide-react'
 import { InstagramIcon } from './Icons'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
@@ -6,10 +6,15 @@ import './Footer.css'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
-  const { name, tagline, establishmentYear, logo, logoAlt, footerLogo } = salonData.brand
+  const { name, establishmentYear, logo, logoAlt, footerLogo } = salonData.brand
   const { primaryAddress } = salonData.location
-  const { primaryPhoneDisplay, primaryPhoneTel, secondaryPhoneDisplay, secondaryPhoneTel, whatsappNumber, instagramUrl, instagramHandle, businessProfileUrl } = salonData.contact
-  const { services } = salonData
+  const {
+    primaryPhoneDisplay,
+    primaryPhoneTel,
+    whatsappNumber,
+    instagramUrl,
+    instagramHandle,
+  } = salonData.contact
   const { navigate } = useNavigation()
 
   const scrollToTop = () => {
@@ -21,153 +26,105 @@ export default function Footer() {
     navigate(path)
   }
 
-  const handleServiceNav = (e, serviceId) => {
-    e.preventDefault()
-    navigate('/services', { scrollTo: serviceId })
-  }
-
-  const handleBookNow = (e) => {
-    e.preventDefault()
-    navigate('/contact', { scrollTo: 'appointment' })
-  }
-
   return (
     <footer className="footer-root" role="contentinfo" aria-label="Site Footer">
-      {/* Subtle Final Booking CTA Banner */}
-      <div className="footer-cta-strip">
-        <div className="container footer-cta-content">
-          <div className="footer-cta-text">
-            <h3>Ready for your next hair or beauty session?</h3>
-            <p>Connect with our team to check convenient slots for today or this weekend.</p>
-          </div>
-          <div className="footer-cta-actions">
-            <button type="button" onClick={handleBookNow} className="btn btn-champagne">
-              <span>Book Appointment</span>
-            </button>
-            <a
-              href={`https://wa.me/${whatsappNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline-light"
-            >
-              <MessageCircle size={16} aria-hidden="true" />
-              <span>WhatsApp Us</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Footer Content */}
       <div className="footer-main">
-        <div className="container footer-grid">
-          {/* Brand Column with Logo */}
-          <div className="footer-col footer-col-brand">
-            <div className="footer-brand-header">
-              <img
-                src={footerLogo || logo}
-                alt={logoAlt}
-                className="footer-logo-img"
-                width="126"
-                height="88"
-                loading="lazy"
-              />
-            </div>
-
-            <p className="footer-bio">
-              Thoughtful hair and beauty care to help you look and feel your best. Serving Nashik with dedicated unisex styling, bridal artistry, and beauty academy training since {establishmentYear}.
+        <div className="container">
+          {/* Top Brand Introduction (Logo + Description) */}
+          <div className="footer-intro">
+            <img
+              src={footerLogo || logo}
+              alt={logoAlt}
+              className="footer-logo-img"
+              width="140"
+              height="74"
+              loading="lazy"
+            />
+            <p className="footer-intro-desc">
+              For He &amp; She, Sharanpur Road, Nashik. Unisex salon, bridal makeup and beauty academy since {establishmentYear}.
             </p>
+          </div>
 
-            <div className="footer-social-row">
-              <a
-                href={instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn"
-                aria-label={`Visit Ajanta's Salon on Instagram (${instagramHandle})`}
-              >
-                <InstagramIcon size={18} />
-                <span>{instagramHandle}</span>
-              </a>
-
-              <a
-                href={businessProfileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-profile-link"
-              >
-                Verified Business Profile
-              </a>
+          {/* Balanced Multi-Column Footer Row */}
+          <div className="footer-columns">
+            {/* Column 1: Find the Studio */}
+            <div className="footer-col">
+              <h3 className="footer-col-label">FIND THE STUDIO</h3>
+              <p className="footer-address">{primaryAddress}</p>
+              <p className="footer-hours">10:30 AM to 07:30 PM</p>
             </div>
-          </div>
 
-          {/* Quick Multi-Page Navigation Links */}
-          <div className="footer-col">
-            <h4 className="footer-col-title">Navigation</h4>
-            <ul className="footer-links-list">
-              <li><a href="/" onClick={(e) => handleNav(e, '/')}>Home</a></li>
-              <li><a href="/about" onClick={(e) => handleNav(e, '/about')}>About Us</a></li>
-              <li><a href="/services" onClick={(e) => handleNav(e, '/services')}>Services & Pricing</a></li>
-              <li><a href="/gallery" onClick={(e) => handleNav(e, '/gallery')}>Inspiration Gallery</a></li>
-              <li><a href="/contact" onClick={(e) => handleNav(e, '/contact')}>Contact & Location</a></li>
-              <li><a href="/contact" onClick={handleBookNow}>Book an Appointment</a></li>
-            </ul>
-          </div>
-
-          {/* Services Links */}
-          <div className="footer-col">
-            <h4 className="footer-col-title">Services</h4>
-            <ul className="footer-links-list">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <a href={`/services#${s.id}`} onClick={(e) => handleServiceNav(e, s.id)}>
-                    {s.title}
+            {/* Column 2: Say Hello */}
+            <div className="footer-col">
+              <h3 className="footer-col-label">SAY HELLO</h3>
+              <ul className="footer-contact-list">
+                <li>
+                  <a href={`tel:${primaryPhoneTel}`} className="footer-contact-link">
+                    <Phone size={15} aria-hidden="true" />
+                    <span>{primaryPhoneDisplay}</span>
                   </a>
                 </li>
-              ))}
-              <li>
-                <a href="/services#academy" onClick={(e) => handleServiceNav(e, 'academy')}>
-                  Beauty Academy Courses
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Details Column */}
-          <div className="footer-col footer-col-contact">
-            <h4 className="footer-col-title">Contact & Studio</h4>
-            
-            <div className="footer-contact-item">
-              <MapPin size={16} className="footer-contact-icon" aria-hidden="true" />
-              <span>{primaryAddress}</span>
+                <li>
+                  <a
+                    href={`https://wa.me/${whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-contact-link"
+                  >
+                    <MessageCircle size={15} aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-contact-link"
+                    aria-label={`Visit Ajanta's Salon on Instagram (${instagramHandle})`}
+                  >
+                    <InstagramIcon size={15} />
+                    <span>{instagramHandle}</span>
+                  </a>
+                </li>
+              </ul>
             </div>
 
-            <div className="footer-contact-item">
-              <Phone size={16} className="footer-contact-icon" aria-hidden="true" />
-              <div className="footer-phones">
-                <a href={`tel:${primaryPhoneTel}`}>{primaryPhoneDisplay} (Main)</a>
-                <a href={`tel:${secondaryPhoneTel}`}>{secondaryPhoneDisplay}</a>
-              </div>
-            </div>
-
-            <div className="footer-contact-item">
-              <MessageCircle size={16} className="footer-contact-icon" aria-hidden="true" />
-              <a
-                href={`https://wa.me/${whatsappNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Chat on WhatsApp (+91 98603 47226)
-              </a>
+            {/* Column 3: Pages */}
+            <div className="footer-col">
+              <h3 className="footer-col-label">PAGES</h3>
+              <ul className="footer-links-list">
+                <li>
+                  <a href="/" onClick={(e) => handleNav(e, '/')}>
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <a href="/about" onClick={(e) => handleNav(e, '/about')}>
+                    About
+                  </a>
+                </li>
+                <li>
+                  <a href="/services" onClick={(e) => handleNav(e, '/services')}>
+                    Services
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')}>
+                    Contact
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
+      {/* Bottom Footer Bar */}
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
           <p className="footer-copyright">
-            © {currentYear} {name}. All rights reserved. • Established in {establishmentYear}, Sharanpur Road, Nashik.
+            © {currentYear} {name}. All rights reserved.
           </p>
 
           <button

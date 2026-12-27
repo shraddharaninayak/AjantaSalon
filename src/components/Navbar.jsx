@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Menu, X, Phone, Calendar } from 'lucide-react'
+import { Menu, X, Phone, Calendar, MapPin } from 'lucide-react'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import './Navbar.css'
@@ -11,14 +11,16 @@ export default function Navbar() {
   const { name, tagline, logo, logoAlt, navbarLogo } = salonData.brand
   const { primaryPhoneTel, primaryPhoneDisplay } = salonData.contact
   const { currentPath, navigate } = useNavigation()
+  const isHomepage = currentPath === '/'
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15)
+      setIsScrolled(window.scrollY > 36)
     }
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [currentPath])
 
   // Close mobile menu on Escape key
   useEffect(() => {
@@ -47,9 +49,9 @@ export default function Navbar() {
     setMobileMenuOpen(false)
   }
 
-  const handleNavClick = (e, path) => {
+  const handleNavClick = (e, path, scrollTo) => {
     e.preventDefault()
-    navigate(path)
+    navigate(path, scrollTo ? { scrollTo } : undefined)
     closeMenu()
   }
 
@@ -63,17 +65,21 @@ export default function Navbar() {
     { label: 'Home', path: '/' },
     { label: 'About Us', path: '/about' },
     { label: 'Services', path: '/services' },
-    { label: 'Gallery', path: '/gallery' },
     { label: 'Contact', path: '/contact' },
   ]
 
-  const isLinkActive = (path) => {
-    if (path === '/') return currentPath === '/'
-    return currentPath === path || currentPath.startsWith(path + '/')
+  const isLinkActive = (link) => {
+    if (link.scrollTo) return false
+    if (link.path === '/') return currentPath === '/'
+    return currentPath === link.path || currentPath.startsWith(link.path + '/')
   }
 
   return (
-    <header className={`navbar-header ${isScrolled ? 'scrolled' : ''}`}>
+    <header
+      className={`navbar-header ${isHomepage ? 'navbar-on-hero' : ''} ${
+        isScrolled ? 'scrolled' : ''
+      }`}
+    >
       <div className="container navbar-container">
         {/* Salon Brand with Logo */}
         <a
@@ -96,13 +102,13 @@ export default function Navbar() {
         <nav className="desktop-nav" aria-label="Main Navigation">
           <ul className="nav-list">
             {navLinks.map((link) => {
-              const active = isLinkActive(link.path)
+              const active = isLinkActive(link)
               return (
-                <li key={link.path} className="nav-item">
+                <li key={link.label} className="nav-item">
                   <a
-                    href={link.path}
+                    href={link.scrollTo ? `/#${link.scrollTo}` : link.path}
                     className={`nav-link ${active ? 'active' : ''}`}
-                    onClick={(e) => handleNavClick(e, link.path)}
+                    onClick={(e) => handleNavClick(e, link.path, link.scrollTo)}
                     aria-current={active ? 'page' : undefined}
                   >
                     <span>{link.label}</span>
@@ -116,14 +122,16 @@ export default function Navbar() {
 
         {/* Header Actions: Visible on Both Desktop & Mobile */}
         <div className="navbar-actions">
-          {/* Desktop Phone shortcut */}
+          {/* Desktop Location Pin shortcut */}
           <a
-            href={`tel:${primaryPhoneTel}`}
-            className="nav-action-tel"
-            aria-label={`Call salon: ${primaryPhoneDisplay}`}
+            href="https://www.bing.com/maps/directions?ty=0&v=2&sV=1&rtp=%7Epos.20.001632690429688_73.77310943603516__Ajanta%25E2%2580%2599s%2520SALON%2520For%2520HE%2520%2526%2520SHE_&cp=20.001633%7E73.773109&lvl=16&style=r"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-action-location"
+            aria-label="Open Ajanta Salon location on map"
+            title="View Salon Location"
           >
-            <Phone size={14} aria-hidden="true" />
-            <span className="tel-text">{primaryPhoneDisplay}</span>
+            <MapPin size={17} aria-hidden="true" />
           </a>
 
           {/* Appointment Button: Always visible and clickable on desktop AND mobile */}
@@ -192,13 +200,13 @@ export default function Navbar() {
           <nav className="mobile-nav" aria-label="Mobile Navigation">
             <ul className="mobile-nav-list">
               {navLinks.map((link) => {
-                const active = isLinkActive(link.path)
+                const active = isLinkActive(link)
                 return (
-                  <li key={link.path} className="mobile-nav-item">
+                  <li key={link.label} className="mobile-nav-item">
                     <a
-                      href={link.path}
+                      href={link.scrollTo ? `/#${link.scrollTo}` : link.path}
                       className={`mobile-nav-link ${active ? 'active' : ''}`}
-                      onClick={(e) => handleNavClick(e, link.path)}
+                      onClick={(e) => handleNavClick(e, link.path, link.scrollTo)}
                       aria-current={active ? 'page' : undefined}
                     >
                       <span className="mobile-nav-label">{link.label}</span>

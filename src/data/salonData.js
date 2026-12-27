@@ -98,122 +98,150 @@ export const salonData = {
     }
   },
 
-  // Services Categories (All six original categories preserved with verified authentic & local images)
+  // Services Categories (Only the 3 core approved categories, with full menu items organised beneath each)
   services: [
     {
       id: "haircuts-styling",
+      number: "01",
       title: "Haircuts & Styling",
       tag: "Hair Studio",
-      summary: "Precision cuts, texture styling, and everyday maintenance tailored to your facial structure and hair type.",
+      summary: "Precision haircuts, effortless styling, blow-dry finishes, and restorative hair spa care tailored to you.",
       items: [
         "Men's classic & modern haircuts",
         "Women's customized haircuts & styling",
         "Beard shaping & grooming",
         "Blow-dry styling & thermal setting",
-        "Hair wash & professional conditioning"
+        "Hair wash & professional conditioning",
+        "Hair spa & related styling services"
       ],
       image: "/images/salon/haircut-styling.jpg",
-      imageAlt: "Stylist performing precision haircut in salon",
-      enquiryMessage: "Hello Ajanta's Salon, I would like to enquire about haircut and styling services."
+      imageAlt: "Stylist performing precision haircut and blow-dry styling at Ajanta's Salon",
+      objectPosition: "center 62%",
+      enquiryMessage: "Hello Ajanta's Salon, I would like to enquire about Haircuts & Styling services."
     },
     {
       id: "hair-treatments-colour",
+      number: "02",
       title: "Hair Treatments & Colour",
-      tag: "Hair Chemistry",
-      summary: "Deep restorative treatments, nourishing hair spas, global hair colouring, and smoothing transformations.",
+      tag: "Hair Care & Colour",
+      summary: "Silky smoothening, keratin care, rich global hair colouring, and luminous highlights crafted with quality products.",
       items: [
-        "Deep conditioning hair spa",
-        "Keratin smoothing treatment",
+        "Hair smoothening",
         "Hair straightening & rebonding",
+        "Keratin smoothing treatments",
         "Global hair colour & root touch-up",
-        "Highlights, balayage & fashion streaks"
+        "Highlights, balayage & fashion streaks",
+        "Deep conditioning hair spa & related treatments"
       ],
       image: "/images/hair-colour/IMG_6795.jpg",
       imageAlt: "Client's rich dimensional hair colour transformation at Ajanta's Salon",
       objectPosition: "center 20%",
-      enquiryMessage: "Hello Ajanta's Salon, I would like to enquire about hair colour, spa, or smoothing treatments."
+      enquiryMessage: "Hello Ajanta's Salon, I would like to enquire about Hair Treatments & Colour services."
     },
     {
-      id: "skin-facial-care",
-      title: "Skin & Facial Care",
-      tag: "Dermal Care",
-      summary: "Refreshing cleanups, rejuvenating facials, and delicate grooming designed for natural glow and relaxation.",
-      items: [
-        "Rejuvenating herbal & brightening facials",
-        "Deep pore skin cleanup",
-        "Precision eyebrow threading",
-        "Full body waxing & gentle peel waxing",
-        "Tan removal & skin polish"
-      ],
-      image: "/images/salon/skin-facial-care.jpg",
-      imageAlt: "Professional facial treatment and relaxing skincare care at Ajanta's Salon",
-      enquiryMessage: "Hello Ajanta's Salon, I would like to enquire about facial and skincare services."
-    },
-    {
-      id: "makeup-bridal",
+      id: "makeup-bridal-artistry",
+      number: "03",
       title: "Makeup & Bridal Artistry",
       tag: "Celebrations",
-      summary: "Artful makeup that enhances your natural elegance for weddings, engagements, receptions, and photoshoots.",
+      summary: "Timeless bridal, engagement, party, and occasion makeup designed to enhance your natural radiance.",
       items: [
         "Traditional & modern bridal makeup",
         "Engagement & sangeet looks",
         "Party & guest makeup",
-        "Photoshoot & portfolio makeup",
+        "Occasion & photoshoot makeup",
         "Saree draping & dupatta setting"
       ],
       image: "/images/salon/IMG_5025.jpg",
       imageAlt: "Traditional bridal artistry and graceful makeup by Ajanta's Salon",
-      enquiryMessage: "Hello Ajanta's Salon, I would like to enquire about bridal or occasion makeup availability."
-    },
-    {
-      id: "nails-extensions",
-      title: "Nails & Extensions",
-      tag: "Nail Lounge",
-      summary: "Durable extensions, creative nail artistry, and strengthening care to keep your nails immaculate.",
-      items: [
-        "Gel nail extensions & overlays",
-        "Acrylic nail extensions",
-        "Custom nail art & French tips",
-        "Nail shaping, buffing & gel polish",
-        "Extension removal & nail repair"
-      ],
-      image: "/images/salon/nail-extensions.jpg",
-      imageAlt: "Artisan gel nail extensions and delicate French tip manicure",
-      enquiryMessage: "Hello Ajanta's Salon, I would like to enquire about nail extensions and nail art services."
-    },
-    {
-      id: "manicure-pedicure-spa",
-      title: "Manicure, Pedicure & Spa",
-      tag: "Wellness",
-      summary: "Restorative hands and feet therapies, soothing scrubs, cuticle revival, and relaxing body spa care.",
-      items: [
-        "Classic & deluxe manicure",
-        "Aromatic spa pedicure with heel care",
-        "Gentle exfoliating hand & foot scrub",
-        "Relaxing head, neck & shoulder massage",
-        "Body spa and de-stress therapies"
-      ],
-      image: "/images/salon/spa-manicure.jpg",
-      imageAlt: "Nourishing spa manicure, pedicure and relaxation therapy",
-      enquiryMessage: "Hello Ajanta's Salon, I would like to enquire about manicure, pedicure, or spa services."
+      objectPosition: "top center",
+      enquiryMessage: "Hello Ajanta's Salon, I would like to enquire about Makeup & Bridal Artistry services."
     }
   ],
 
-  // Signature Showcase Section (Client bridal styling retained)
-  signature: {
-    tag: "SIGNATURE SHOWCASE",
-    title: "Bridal Styling & Special Occasions",
-    subtitle: "Creating timeless memories for your most cherished moments in Nashik.",
-    description: "From intimate engagement ceremonies to grand traditional wedding days, our bridal styling brings together tailored skin prep, harmonious makeup tones, hair artistry, and graceful draping. We take the time to understand your attire, jewellery, and personal comfort so you look radiant and feel completely yourself throughout your special day.",
-    highlights: [
-      "Personalised pre-bridal consultation",
-      "Hair styling with fresh flowers or traditional accessories",
-      "Long-wear makeup suited for Nashik weather & lighting",
-      "Comfort-focused saree & dupatta draping"
+  // Packages & Pricing (Configurable in backend/data; displayed as a subsection within Services)
+  packages: {
+    eyebrow: "PACKAGES & PRICING",
+    title: "Curated Packages & Combinations",
+    subtitle: "Thoughtfully paired hair care, treatment, bridal, and special combination packages. Final pricing is shared during consultation based on your hair length and styling preferences.",
+    items: [
+      {
+        id: "hair-care-packages",
+        serviceId: "haircuts-styling",
+        title: "Hair Care Packages",
+        description: "Balanced everyday grooming, haircut, blow-dry, and hair spa combinations for regular maintenance.",
+        price: null,
+        offer: null
+      },
+      {
+        id: "hair-treatment-packages",
+        serviceId: "hair-treatments-colour",
+        title: "Hair Treatment Packages",
+        description: "Paired smoothening, straightening, keratin, and colour care combinations.",
+        price: null,
+        offer: null
+      },
+      {
+        id: "bridal-packages",
+        serviceId: "makeup-bridal-artistry",
+        title: "Bridal Packages",
+        description: "Dedicated bridal, engagement, and occasion makeup and hair styling combinations.",
+        price: null,
+        offer: null
+      },
+      {
+        id: "special-combination-packages",
+        serviceId: "makeup-bridal-artistry",
+        title: "Special Combination Packages",
+        description: "Customised multi-service combinations curated for family celebrations and events.",
+        price: null,
+        offer: null
+      }
     ],
-    image: "/images/salon/IMG_5026_salon.jpg",
-    imageAlt: "Traditional wedding styling by Ajanta's Salon Nashik",
-    enquiryMessage: "Hello Ajanta's Salon, I would like to enquire about bridal and occasion styling packages."
+    pricingNote: "Pricing and seasonal offers are provided upon consultation at our Sharanpur Road salon or via WhatsApp."
+  },
+
+  // Our Team Section (Converted from Signature Showcase; replace `image: null` with actual salon photos when ready)
+  team: {
+    tag: "MEET THE PEOPLE BEHIND THE CARE",
+    title: "Meet the Team Behind Your Style",
+    subtitle: "Passion, creativity and care in everything we do.",
+    description: "Behind every beautiful transformation is a team that loves what they do. Get to know the people who bring creativity, skill and genuine care to every salon experience.",
+    showcase: [
+      {
+        id: "team-group",
+        label: "Salon Team",
+        caption: "Our salon team together at Ajanta's Salon",
+        image: null
+      },
+      {
+        id: "team-portrait",
+        label: "Team Stylist",
+        caption: "Hair stylist attending to a client at Ajanta's Salon",
+        image: "/images/salon/haircut-styling.jpg",
+        objectPosition: "center 62%"
+      },
+      {
+        id: "work-hairstyling",
+        label: "Hairstyling Work",
+        caption: "Precision cuts and editorial hairstyling",
+        image: "/images/salon/IMG_8780_upright.jpg",
+        objectPosition: "center 20%"
+      },
+      {
+        id: "work-colour",
+        label: "Hair Colour & Treatments",
+        caption: "Hair colouring, highlights and restorative treatments",
+        image: "/images/salon/IMG_8811_upright.jpg",
+        objectPosition: "center 25%"
+      },
+      {
+        id: "work-bridal",
+        label: "Makeup & Bridal Work",
+        caption: "Bridal and special occasion artistry",
+        image: "/images/salon/IMG_5025.jpg",
+        objectPosition: "top center"
+      }
+    ]
   },
 
   // Beauty Academy Section
@@ -250,6 +278,7 @@ export const salonData = {
     // 1. Men's Grooming (Real client work at Ajanta's Salon)
     {
       id: "gal-men-1",
+      serviceId: "haircuts-styling",
       title: "Precision Fade & Textured Top",
       category: "Men's Grooming",
       image: "/images/gallery/IMG_3108.JPG.jpeg",
@@ -259,6 +288,7 @@ export const salonData = {
     },
     {
       id: "gal-men-2",
+      serviceId: "haircuts-styling",
       title: "Classic Taper & Modern Side Part",
       category: "Men's Grooming",
       image: "/images/gallery/IMG_3128.JPG.jpeg",
@@ -268,6 +298,7 @@ export const salonData = {
     },
     {
       id: "gal-men-3",
+      serviceId: "haircuts-styling",
       title: "Contoured High-Fade & Grooming",
       category: "Men's Grooming",
       image: "/images/gallery/IMG_3143.JPG.jpeg",
@@ -277,6 +308,7 @@ export const salonData = {
     },
     {
       id: "gal-men-4",
+      serviceId: "haircuts-styling",
       title: "Executive Styling & Subtle Highlights",
       category: "Men's Grooming",
       image: "/images/gallery/IMG_3146.JPG.jpeg",
@@ -286,6 +318,7 @@ export const salonData = {
     },
     {
       id: "gal-men-5",
+      serviceId: "haircuts-styling",
       title: "Precision Neckline & Hair Sculpting",
       category: "Men's Grooming",
       image: "/images/gallery/IMG_3162.JPG.jpeg",
@@ -294,18 +327,20 @@ export const salonData = {
       objectPosition: "center center"
     },
 
-    // 2. Hair & Styling (Real client work at Ajanta's Salon)
+    // 2. Hair & Styling (Women's hair colour, highlights, treatments & styling — mixed photos & videos)
     {
       id: "gal-hair-1",
+      serviceId: "hair-treatments-colour",
       title: "Voluminous Layers & Blowout",
       category: "Hair & Styling",
       image: "/images/salon/IMG_8780_upright.jpg",
       alt: "Client's voluminous layered haircut and blowout styling at Ajanta's Salon",
       aspect: "portrait",
-      objectPosition: "center center"
+      objectPosition: "center top"
     },
     {
       id: "gal-hair-2",
+      serviceId: "hair-treatments-colour",
       title: "Warm Honey Balayage Waves",
       category: "Hair & Styling",
       image: "/images/salon/IMG_8811_upright.jpg",
@@ -314,7 +349,17 @@ export const salonData = {
       objectPosition: "center top"
     },
     {
+      id: "gal-hair-video-1",
+      serviceId: "hair-treatments-colour",
+      type: "video",
+      title: "Multi-Tonal Gloss & Styling",
+      category: "Hair & Styling",
+      video: "/videos/IMG_6793.mp4",
+      alt: "Client styling and blowout transformation video at Ajanta's Salon"
+    },
+    {
       id: "gal-hair-3",
+      serviceId: "hair-treatments-colour",
       title: "Rich Brunette Waves & Shine",
       category: "Hair & Styling",
       image: "/images/salon/IMG_8795_upright.jpg",
@@ -324,6 +369,7 @@ export const salonData = {
     },
     {
       id: "gal-hair-4",
+      serviceId: "hair-treatments-colour",
       title: "Dimensional Copper Balayage",
       category: "Hair & Styling",
       image: "/images/hair-colour/IMG_6795.jpg",
@@ -332,7 +378,17 @@ export const salonData = {
       objectPosition: "center center"
     },
     {
+      id: "gal-hair-video-2",
+      serviceId: "hair-treatments-colour",
+      type: "video",
+      title: "Radiant Brunette & Smoothing Blowout",
+      category: "Hair & Styling",
+      video: "/videos/IMG_6794.mp4",
+      alt: "Client hair colour and smoothing transformation video at Ajanta's Salon"
+    },
+    {
       id: "gal-hair-5",
+      serviceId: "hair-treatments-colour",
       title: "Auburn Reflections & Gloss",
       category: "Hair & Styling",
       image: "/images/hair-colour/IMG_6796.jpg",
@@ -342,6 +398,7 @@ export const salonData = {
     },
     {
       id: "gal-hair-6",
+      serviceId: "hair-treatments-colour",
       title: "Special Occasion Waves & Curls",
       category: "Hair & Styling",
       image: "/images/hair-colour/IMG_6797.jpg",
@@ -353,6 +410,7 @@ export const salonData = {
     // 3. Bridal & Occasion (Real wedding and bridal work at Ajanta's Salon)
     {
       id: "gal-bridal-1",
+      serviceId: "makeup-bridal-artistry",
       title: "Maharashtrian Bridal Grace",
       category: "Bridal & Occasion",
       image: "/images/salon/IMG_5025.jpg",
@@ -362,6 +420,7 @@ export const salonData = {
     },
     {
       id: "gal-bridal-2",
+      serviceId: "makeup-bridal-artistry",
       title: "Luminous Wedding Couple Styling",
       category: "Bridal & Occasion",
       image: "/images/salon/IMG_5026_salon.jpg",
@@ -371,6 +430,7 @@ export const salonData = {
     },
     {
       id: "gal-bridal-3",
+      serviceId: "makeup-bridal-artistry",
       title: "Timeless Ceremony Portrait",
       category: "Bridal & Occasion",
       image: "/images/salon/IMG_5027.jpg",
@@ -380,6 +440,7 @@ export const salonData = {
     },
     {
       id: "gal-bridal-4",
+      serviceId: "makeup-bridal-artistry",
       title: "Royal Wedding Portrait Styling",
       category: "Bridal & Occasion",
       image: "/images/salon/IMG_5028.jpg",
@@ -389,6 +450,7 @@ export const salonData = {
     },
     {
       id: "gal-bridal-5",
+      serviceId: "makeup-bridal-artistry",
       title: "Celebration & Sangeet Radiance",
       category: "Bridal & Occasion",
       image: "/images/salon/IMG_4974.jpg",

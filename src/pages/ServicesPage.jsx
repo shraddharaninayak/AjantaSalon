@@ -3,12 +3,9 @@ import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import Services from '../components/Services'
-import HairColourShowcase from '../components/HairColourShowcase'
-import Academy from '../components/Academy'
 
-export default function ServicesPage() {
+export default function ServicesPage({ categorySlug = null }) {
   const { navigate } = useNavigation()
-  const { name } = salonData.brand
 
   useScrollReveal()
 
@@ -28,14 +25,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Dedicated Hair Colour & Transformation Showcase (Videos & Stills) */}
-      <HairColourShowcase />
-
-      {/* Full Services Catalogue with Itemized Inclusions & Direct Enquiries */}
-      <Services />
-
-      {/* Beauty Academy Subsection */}
-      <Academy />
+      {/* Dedicated Category Services & Mixed Photo/Video Gallery View */}
+      <Services categorySlug={categorySlug} />
 
       {/* Consultation Banner */}
       <section className="section" style={{ paddingTop: '56px', paddingBottom: '56px', backgroundColor: 'var(--bg-primary)' }}>

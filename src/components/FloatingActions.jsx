@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { MessageCircle, Phone, Calendar } from 'lucide-react'
+import { Phone, Calendar } from 'lucide-react'
+import { WhatsAppIcon } from './Icons'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import './FloatingActions.css'
@@ -50,7 +51,7 @@ export default function FloatingActions() {
       >
         <span className="wa-tooltip">Chat with us</span>
         <div className="wa-icon-circle">
-          <MessageCircle size={26} aria-hidden="true" />
+          <WhatsAppIcon size={30} />
         </div>
       </a>
 
