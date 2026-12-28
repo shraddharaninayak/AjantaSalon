@@ -121,13 +121,11 @@
 }
 
 .home-story-img img {
-  transform-origin: center bottom;
-  transform: scale(1.08);
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .home-story-image-wrap:hover .home-story-img img {
-  transform: scale(1.125);
+  transform: scale(1.045);
 }
 
 .home-story-year {
@@ -145,172 +143,159 @@
   border-bottom: 1px solid var(--color-rose);
 }
 
-/* Editorial Services Section on Home (3 Approved Categories) */
-.home-featured-services {
-  padding: 96px 0;
+/* Sticky Text Overlay Services Showcase (Pure CSS Sticky Text Over Scrolling Images) */
+.home-services-editorial-section {
+  position: relative;
   background-color: var(--bg-secondary);
 }
 
-.home-featured-services .section-header.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+.home-services-intro-bar {
+  padding: 56px 0 36px;
+  background-color: var(--bg-secondary);
 }
 
-.home-featured-services .section-header.reveal.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
+.home-services-intro-inner,
+.home-service-band-sticky-layer .container {
+  max-width: 1340px;
 }
 
-.featured-services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 36px;
-}
-
-.featured-service-card {
+.home-services-intro-inner {
   display: flex;
-  flex-direction: column;
-  background-color: transparent;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
 }
 
-.featured-service-card.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+.home-services-intro-inner .eyebrow {
+  margin-bottom: 8px;
 }
 
-.featured-service-card.reveal.reveal-delay-1 {
-  transition-delay: 150ms;
-}
-
-.featured-service-card.reveal.reveal-delay-2 {
-  transition-delay: 300ms;
-}
-
-.featured-service-card.reveal.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.featured-service-card.reveal.is-revealed:hover {
-  transform: translateY(-4px);
-  transition-delay: 0ms;
-  transition-duration: 0.35s;
-}
-
-.featured-service-img-wrap {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-primary);
-  cursor: pointer;
-}
-
-.featured-service-img-wrap img {
-  transform: scale(1.08);
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
-}
-
-.featured-service-card.reveal.reveal-delay-1 .featured-service-img-wrap img {
-  transition-delay: 150ms, 0ms;
-}
-
-.featured-service-card.reveal.reveal-delay-2 .featured-service-img-wrap img {
-  transition-delay: 300ms, 0ms;
-}
-
-.featured-service-card.reveal.is-revealed .featured-service-img-wrap img {
-  transform: scale(1);
-}
-
-.featured-service-card[data-service="hair-treatments-colour"] .featured-service-img-wrap img {
-  object-position: center 20%;
-}
-
-.featured-service-card.reveal.is-revealed:hover .featured-service-img-wrap img {
-  transform: scale(1.05);
-  transition-delay: 0ms;
-  transition-duration: 0.65s;
-}
-
-.featured-service-body {
-  padding: 22px 4px 4px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.featured-service-number {
+.home-services-heading {
   font-family: var(--font-serif);
-  font-size: 0.88rem;
-  font-style: italic;
-  color: var(--color-wine);
-  letter-spacing: 0.08em;
-  margin-bottom: 6px;
-}
-
-.featured-service-title {
-  font-family: var(--font-serif);
-  font-size: 1.48rem;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
   font-weight: 500;
   color: var(--text-primary);
-  margin-bottom: 10px;
-  line-height: 1.24;
+  line-height: 1.2;
 }
 
-.featured-service-desc {
-  font-size: 0.94rem;
+.home-services-intro-desc {
+  font-size: 0.98rem;
   color: var(--text-secondary);
-  line-height: 1.68;
-  margin-bottom: 18px;
-  flex-grow: 1;
+  line-height: 1.65;
+  max-width: 420px;
 }
 
-.featured-service-link {
-  align-self: flex-start;
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--text-primary);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 0;
+.home-services-bands {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Parent-level sticky-stacking stage:
+   Stage 1: Next band moves upward as one unit to cover previous band and settles at top: 0 (24vh pause).
+   Stage 2: Internal sticky text & scrolling image run natively with zero transform. */
+.home-service-stage {
   position: relative;
-  cursor: pointer;
-  margin-top: auto;
-  transition: color 0.3s ease;
-}
-
-.featured-service-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
   width: 100%;
-  height: 1px;
-  background-color: var(--color-rose);
-  transition: background-color 0.3s ease;
+  background-color: var(--bg-secondary);
 }
 
-.featured-service-arrow {
+.home-service-stage-first {
+  height: calc(max(128vh, 780px) + 100vh);
+}
+
+.home-service-stage-cover {
+  margin-top: -100vh;
+  padding-top: 24vh;
+  height: calc(24vh + max(128vh, 780px) + 100vh);
+}
+
+.home-service-stage-cover.home-service-stage-last {
+  height: auto;
+}
+
+/* Each band pins at the end of its sticky scroll so the next stage covers it cleanly */
+.home-service-band {
+  position: sticky;
+  top: calc(100vh - max(128vh, 780px));
+  width: 100%;
+  height: 128vh;
+  min-height: 780px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+}
+
+.home-service-band-bg {
+  position: absolute;
+  top: calc(var(--header-height) + 32px);
+  height: min(640px, 74vh);
+  right: max(24px, calc((100vw - 1340px) / 2 + 24px));
+  width: clamp(360px, 44vw, 580px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.home-service-band-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Sticky Text Layer: Stays Vertically Centred Until Bottom Edge of Band Pushes It Up */
+.home-service-band-sticky-layer {
+  position: sticky;
+  top: 0;
+  height: 92vh;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding-top: var(--header-height);
+  z-index: 2;
+}
+
+.home-service-band-content {
+  max-width: min(560px, 45%);
+}
+
+/* Band 02 (Even): Image on LEFT, Content on RIGHT */
+.home-service-stage:nth-child(even) .home-service-band-bg {
+  right: auto;
+  left: max(24px, calc((100vw - 1340px) / 2 + 24px));
+}
+
+.home-service-stage:nth-child(even) .home-service-band-content {
+  margin-left: auto;
+}
+
+.home-service-band-num {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-style: italic;
   color: var(--color-wine);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
 }
 
-.featured-service-link:hover,
-.featured-service-card:hover .featured-service-link {
-  color: var(--color-wine);
+.home-service-band-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.2vw, 3.6rem);
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.13;
+  margin-bottom: 18px;
 }
 
-.featured-service-card:hover .featured-service-link::after {
-  background-color: var(--color-wine);
-}
-
-.featured-service-card:hover .featured-service-arrow,
-.featured-service-link:hover .featured-service-arrow {
-  transform: translateX(4px);
+.home-service-band-desc {
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  line-height: 1.74;
+  margin-bottom: 32px;
 }
 
 /* Home Booking Callout Banner */
@@ -421,8 +406,87 @@
     padding: 8px 14px;
   }
 
-  .home-featured-services {
-    padding: 48px 0;
+  .home-services-intro-bar {
+    padding: 48px 0 32px;
+  }
+
+  .home-services-intro-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .home-service-stage-first {
+    height: 218vh;
+  }
+
+  .home-service-stage-cover {
+    margin-top: -100vh;
+    padding-top: 24vh;
+    height: 242vh;
+  }
+
+  .home-service-stage-cover.home-service-stage-last {
+    height: auto;
+  }
+
+  .home-service-band {
+    position: sticky;
+    top: -18vh;
+    height: auto;
+    min-height: 118vh;
+    padding: 36px 0 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-service-band-bg,
+  .home-service-stage:nth-child(even) .home-service-band-bg {
+    position: sticky;
+    top: calc(var(--header-height) + 12px);
+    bottom: auto;
+    left: auto;
+    right: auto;
+    height: auto;
+    width: calc(100% - 28px);
+    max-width: 460px;
+    aspect-ratio: 4 / 5;
+    margin: 0 auto 0;
+    z-index: 1;
+  }
+
+  .home-service-band-sticky-layer {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    flex: 1;
+    align-items: flex-start;
+    padding-top: 24px;
+    padding-bottom: 56px;
+    margin-top: 16px;
+    background: linear-gradient(180deg, rgba(245, 239, 232, 0.94) 0%, var(--bg-secondary) 28px);
+    z-index: 2;
+  }
+
+  .home-service-band-content,
+  .home-service-stage:nth-child(even) .home-service-band-content {
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .home-service-band-title {
+    font-size: clamp(1.85rem, 6.2vw, 2.35rem);
+  }
+
+  .home-service-band-desc {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin-bottom: 22px;
+  }
+
+  .home-service-band-content .btn {
+    width: 100%;
   }
 
   .home-booking-banner {
@@ -437,15 +501,6 @@
   }
 
   .home-booking-actions {
-    width: 100%;
-  }
-
-  .featured-services-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .home-services-bottom-cta .btn {
     width: 100%;
   }
 }
@@ -501,11 +556,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-featured-services .section-header.reveal,
-  .featured-service-card.reveal,
-  .featured-service-img-wrap img {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .home-service-band {
+    height: auto;
+    min-height: 520px;
+  }
+
+  .home-service-band-sticky-layer {
+    position: relative;
+    height: auto;
+    min-height: 520px;
   }
 }

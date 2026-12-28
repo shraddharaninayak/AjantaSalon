@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef } from 'react'
 import { ArrowRight, Calendar, Phone, Sparkles } from 'lucide-react'
 import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
@@ -11,11 +12,71 @@ export default function HomePage() {
   const { navigate } = useNavigation()
   const { primaryPhoneDisplay, primaryPhoneTel } = salonData.contact
   const { services } = salonData
+  const stageRefs = useRef([])
+  const [stageOffsets, setStageOffsets] = useState([0, 0, 0])
 
   useScrollReveal()
 
   // Display only the 3 approved main service categories on the homepage
   const featuredServices = services.slice(0, 3)
+
+  // Stage 1 (Section Transition & Settle) -> Stage 2 (Native Internal Sticky Scroll)
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) {
+      setStageOffsets([0, 0, 0])
+      return
+    }
+
+    let rafId = null
+
+    const updateStageOffsets = () => {
+      rafId = null
+      const vh = window.innerHeight || 800
+      const settleDist = vh * 0.24
+
+      const next = featuredServices.map((_, idx) => {
+        // Band 01 sits in normal flow below the intro bar; Bands 02 & 03 cover the previous band and settle at top: 0
+        if (idx === 0) return 0
+        const el = stageRefs.current[idx]
+        if (!el) return 0
+        const top = el.getBoundingClientRect().top
+
+        // Phase A (covering previous band): stage moves 100vh -> 0; keep band flush at stage top
+        if (top >= 0) return -settleDist
+        // Phase B (settled at top: 0): freeze band at viewport top: 0 for settleDist before Stage 2 sticky scroll begins
+        if (top > -settleDist) return -(settleDist + top)
+        // Phase C & D (Stage 2 internal sticky scroll & pin): no transform so native position: sticky works untouched
+        return 0
+      })
+
+      setStageOffsets((prev) => {
+        if (
+          prev[0] === next[0] &&
+          prev[1] === next[1] &&
+          prev[2] === next[2]
+        ) {
+          return prev
+        }
+        return next
+      })
+    }
+
+    const handleScroll = () => {
+      if (rafId !== null) return
+      rafId = window.requestAnimationFrame(updateStageOffsets)
+    }
+
+    updateStageOffsets()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
+    }
+  }, [featuredServices.length])
 
   return (
     <div className="home-page-root page-transition">
@@ -62,10 +123,10 @@ export default function HomePage() {
           <div className="home-story-visual reveal reveal-delay-1">
             <div className="home-story-image-wrap">
               <ImageWithFallback
-                src="/images/salon/about-client-hair.jpg"
-                alt="Client with radiant hair colour and precision styling at Ajanta's Salon"
+                src="/images/salon/our-story-salon.jpg"
+                alt="Stylist attending to a client inside Ajanta's Salon for He & She"
                 aspectRatio="4/5"
-                objectPosition="center bottom"
+                objectPosition="center center"
                 className="home-story-img"
               />
             </div>
@@ -76,68 +137,92 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Editorial Services Section (3 Approved Categories Only) */}
-      <section id="home-services" className="home-featured-services" aria-label="Our Services">
-        <div className="container">
-          <div className="section-header reveal">
-            <span className="eyebrow">OUR SERVICES</span>
-            <h2 className="section-title">Beauty &amp; Care, Thoughtfully Done.</h2>
-            <p className="section-subtitle">
+      {/* 3. Sticky Text Overlay Services Showcase (Pure CSS Sticky Text Over Scrolling Photographs) */}
+      <section
+        id="home-services"
+        className="home-services-editorial-section"
+        aria-label="Our Services"
+      >
+        <div className="home-services-intro-bar">
+          <div className="container home-services-intro-inner reveal">
+            <div>
+              <span className="eyebrow">OUR SERVICES</span>
+              <h2 className="home-services-heading">Beauty &amp; Care, Thoughtfully Done.</h2>
+            </div>
+            <p className="home-services-intro-desc">
               From everyday styling to special occasion transformations, discover services designed around you.
             </p>
           </div>
+        </div>
 
-          <div className="featured-services-grid">
-            {featuredServices.map((service, idx) => (
-              <article
+        <div className="home-services-bands">
+          {featuredServices.map((service, idx) => {
+            const offsetY = stageOffsets[idx] ?? 0
+            const stageClass =
+              idx === 0
+                ? 'home-service-stage home-service-stage-first'
+                : idx === featuredServices.length - 1
+                ? 'home-service-stage home-service-stage-cover home-service-stage-last'
+                : 'home-service-stage home-service-stage-cover'
+
+            return (
+              <div
                 key={service.id}
-                className={`featured-service-card reveal ${idx > 0 ? `reveal-delay-${idx}` : ''}`}
-                data-service={service.id}
+                ref={(el) => {
+                  stageRefs.current[idx] = el
+                }}
+                className={stageClass}
+                style={{ zIndex: idx + 1 }}
               >
-                <div
-                  className="featured-service-img-wrap"
-                  onClick={() => navigate(`/services/${service.id}`)}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Explore ${service.title}`}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      navigate(`/services/${service.id}`)
-                    }
-                  }}
+                <article
+                  className="home-service-band"
+                  data-service={service.id}
+                  style={
+                    offsetY !== 0
+                      ? { transform: `translate3d(0, ${offsetY}px, 0)` }
+                      : undefined
+                  }
                 >
-                  <ImageWithFallback
-                    src={service.image}
-                    alt={service.imageAlt}
-                    objectPosition={
-                      service.objectPosition ||
-                      (service.id === 'makeup-bridal-artistry'
-                        ? 'top center'
-                        : service.id === 'hair-treatments-colour'
-                        ? 'center 20%'
-                        : 'center')
-                    }
-                    aspectRatio="4/5"
-                  />
-                </div>
+                  {/* Framed Editorial Photograph (Moves Naturally With Scroll) */}
+                  <div className="home-service-band-bg" aria-hidden="true">
+                    <img
+                      src={service.image}
+                      alt=""
+                      loading="eager"
+                      decoding="async"
+                      style={{
+                        objectPosition:
+                          service.id === 'haircuts-styling'
+                            ? 'center 35%'
+                            : service.id === 'hair-treatments-colour'
+                            ? 'center 22%'
+                            : 'center top',
+                      }}
+                    />
+                  </div>
 
-                <div className="featured-service-body">
-                  <span className="featured-service-number">{service.number}</span>
-                  <h3 className="featured-service-title">{service.title}</h3>
-                  <p className="featured-service-desc">{service.summary}</p>
-                  <button
-                    type="button"
-                    className="featured-service-link"
-                    onClick={() => navigate(`/services/${service.id}`)}
-                  >
-                    <span>Explore Services</span>
-                    <ArrowRight size={15} className="featured-service-arrow" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
+                  {/* Sticky Text Layer (Stage 2: Stays Vertically Centred Until Band Reaches Its End) */}
+                  <div className="home-service-band-sticky-layer">
+                    <div className="container">
+                      <div className="home-service-band-content">
+                        <span className="home-service-band-num">{service.number}</span>
+                        <h3 className="home-service-band-title">{service.title}</h3>
+                        <p className="home-service-band-desc">{service.summary}</p>
+                        <button
+                          type="button"
+                          className="btn btn-primary"
+                          onClick={() => navigate(`/services/${service.id}`)}
+                        >
+                          <span>Explore Services</span>
+                          <ArrowRight size={16} aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            )
+          })}
         </div>
       </section>
 

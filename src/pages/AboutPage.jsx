@@ -3,6 +3,7 @@ import { salonData } from '../data/salonData'
 import { useNavigation } from '../context/NavigationContext'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import About from '../components/About'
+import FounderSection from '../components/FounderSection'
 import TrustStrip from '../components/TrustStrip'
 
 export default function AboutPage() {
@@ -29,6 +30,9 @@ export default function AboutPage() {
 
       {/* Main About Story with Asymmetric Photography */}
       <About />
+
+      {/* Dedicated Founder Section */}
+      <FounderSection />
 
       {/* Trust & Heritage Pillars */}
       <TrustStrip />

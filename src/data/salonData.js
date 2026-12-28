@@ -91,11 +91,28 @@ export const salonData = {
       "Alongside our salon services, we also run beauty, makeup, and hair academy courses, sharing practical salon techniques with aspiring artists right here in Nashik."
     ],
     images: {
-      primary: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80",
-      primaryAlt: "Professional hair and beauty studio interior with warm ambient lighting",
-      secondary: "/images/salon/about-client-hair.jpg",
-      secondaryAlt: "Client with radiant dimensional hair colour and precision styling at Ajanta's Salon"
+      primary: "/images/salon/about-main.jpg",
+      primaryAlt: "Stylist attending to a client inside Ajanta's Salon for He & She",
+      secondary: "/images/salon/about-secondary.jpg",
+      secondaryAlt: "Hairstylist performing a precision haircut at Ajanta's Salon"
     }
+  },
+
+  // Founder Section (About Page — edit name, designation, image, story, and vision here)
+  founder: {
+    eyebrow: "MEET THE FOUNDER",
+    heading: "A vision rooted in care, craft, and confidence.",
+    name: "Founder Name",
+    designation: "Founder & Director, Ajanta's Salon",
+    image: "/images/salon/founder.jpg",
+    imageAlt: "Founder of Ajanta's Salon for He & She",
+    objectPosition: "center 18%",
+    story: [
+      "When Ajanta's Salon for He & She opened its doors in 2007 on Sharanpur Road, Nashik, the vision was simple: to create a welcoming unisex space where thoughtful hair and beauty care feel personal, unhurried, and trustworthy.",
+      "With a lasting commitment to quality salon products, attentive consultations, and continuous skill-building through our beauty academy, every visit is designed to help clients look polished and feel genuinely confident."
+    ],
+    visionLabel: "FOUNDER'S VISION",
+    vision: "To deliver consistent, high-quality salon care where every guest leaves feeling comfortable, respected, and confident in their own style."
   },
 
   // Services Categories (Only the 3 core approved categories, with full menu items organised beneath each)
@@ -200,46 +217,40 @@ export const salonData = {
     pricingNote: "Pricing and seasonal offers are provided upon consultation at our Sharanpur Road salon or via WhatsApp."
   },
 
-  // Our Team Section (Converted from Signature Showcase; replace `image: null` with actual salon photos when ready)
+  // Our Team Section (Editorial team introduction; add real team member portraits, names, and bios here)
   team: {
     tag: "MEET THE PEOPLE BEHIND THE CARE",
     title: "Meet the Team Behind Your Style",
     subtitle: "Passion, creativity and care in everything we do.",
     description: "Behind every beautiful transformation is a team that loves what they do. Get to know the people who bring creativity, skill and genuine care to every salon experience.",
-    showcase: [
+    members: [
       {
-        id: "team-group",
-        label: "Salon Team",
-        caption: "Our salon team together at Ajanta's Salon",
-        image: null
-      },
-      {
-        id: "team-portrait",
-        label: "Team Stylist",
-        caption: "Hair stylist attending to a client at Ajanta's Salon",
+        id: "team-hair-styling",
+        name: "Team Member",
+        role: "Hair Stylist",
+        speciality: "Hair Cutting & Styling",
+        bio: "Precision haircuts, blow-dry styling, and personalised hair care.",
         image: "/images/salon/haircut-styling.jpg",
-        objectPosition: "center 62%"
+        imageAlt: "Ajanta's Salon hair stylist performing a precision haircut",
+        objectPosition: "68% 22%"
       },
       {
-        id: "work-hairstyling",
-        label: "Hairstyling Work",
-        caption: "Precision cuts and editorial hairstyling",
-        image: "/images/salon/IMG_8780_upright.jpg",
-        objectPosition: "center 20%"
+        id: "team-hair-colour",
+        name: "Team Member",
+        role: "Hair Specialist",
+        speciality: "Hair Colouring & Treatments",
+        bio: "Team member portrait and profile details coming soon.",
+        image: null,
+        imageAlt: "Hair colouring and treatments specialist portrait placeholder"
       },
       {
-        id: "work-colour",
-        label: "Hair Colour & Treatments",
-        caption: "Hair colouring, highlights and restorative treatments",
-        image: "/images/salon/IMG_8811_upright.jpg",
-        objectPosition: "center 25%"
-      },
-      {
-        id: "work-bridal",
-        label: "Makeup & Bridal Work",
-        caption: "Bridal and special occasion artistry",
-        image: "/images/salon/IMG_5025.jpg",
-        objectPosition: "top center"
+        id: "team-bridal-makeup",
+        name: "Team Member",
+        role: "Makeup Artist",
+        speciality: "Makeup & Bridal Makeup",
+        bio: "Team member portrait and profile details coming soon.",
+        image: null,
+        imageAlt: "Makeup and bridal specialist portrait placeholder"
       }
     ]
   },
